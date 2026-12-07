@@ -96,7 +96,8 @@ impl Engine {
         let store = &self.store;
         let dir = store.examples_dir();
         std::fs::create_dir_all(&dir).map_err(|e| AppError::io("create the examples folder", &dir, e))?;
-        let model = self.config().profile().model_name();
+        let cfg = self.config();
+        let model = cfg.profile().model_name();
         let mut out = Vec::new();
         for (pi, project) in PROJECTS.iter().enumerate() {
             let mut prev: Option<GenerationRecord> = None;
@@ -179,8 +180,9 @@ impl Engine {
                     source_type: None,
                 };
                 // Model-made like any result: the XMP and the invisible watermark (provenance.rs).
-                let img = self.mark(&img, &mut rec, &[]).into_owned();
-                let bytes = crate::provenance::jpeg_with_xmp(&imaging::encode_jpeg(&img, 92)?, &crate::provenance::xmp(&rec));
+                let img = self.mark(&img, &mut rec, &[], &cfg).into_owned();
+                let xmp = if cfg.ai_marking_enabled { crate::provenance::xmp(&rec) } else { String::new() };
+                let bytes = crate::provenance::jpeg_with_xmp(&imaging::encode_jpeg(&img, 92)?, &xmp);
                 std::fs::write(&file, bytes).map_err(|e| AppError::io("store the example", &file, e))?;
                 if let Ok(j) = imaging::encode_jpeg(&imaging::thumbnail(&img, 512), 85) {
                     let _ = std::fs::write(store.thumb_path(&id), j);

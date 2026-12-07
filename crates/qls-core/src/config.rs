@@ -355,6 +355,8 @@ pub struct AppConfig {
     /// Results of a project the app sends go to `<output_dir>/<project title>/`, named with the
     /// date and time, instead of one folder per day. Off by default (Settings → General).
     pub project_folders: bool,
+    /// Add invisible watermarks and AI provenance metadata to new results and exports.
+    pub ai_marking_enabled: bool,
     pub keep_server_running: bool,
     /// Unload the model after this many minutes without work, also while a window or browser tab is
     /// open, so the GPU is free for other programs; the next job loads it again. 0 disables.
@@ -410,6 +412,7 @@ impl Default for AppConfig {
             mac_engine: false,
             output_dir: default_output_dir(),
             project_folders: false,
+            ai_marking_enabled: true,
             keep_server_running: false,
             idle_unload_minutes: 10,
             setup_complete: false,
@@ -974,6 +977,19 @@ fn mac_engine_in(app_dir: Option<&Path>, sdcpp_dir: &Path) -> PathBuf {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ai_marking_defaults_on_and_persists_when_disabled() {
+        let mut cfg: AppConfig = serde_json::from_str("{}").unwrap();
+        assert!(cfg.ai_marking_enabled);
+        cfg.ai_marking_enabled = false;
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("config.json");
+        cfg.save_to(&path).unwrap();
+        assert!(!AppConfig::load_from(&path).ai_marking_enabled);
+        let stored: serde_json::Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        assert_eq!(stored["aiMarkingEnabled"], false);
+    }
 
     #[test]
     fn mac_engine_inside_the_app_first() {

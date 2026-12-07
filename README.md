@@ -89,7 +89,7 @@ https://github.com/user-attachments/assets/8851c580-99b9-432a-82be-b6d42fa9a749
 - **Prompt+ for painted areas and Expand**, with a Standard or Detailed level.
 - **Kokon's own Mac engine is the default** on Macs with 16 GB or more: about a minute for a new 1-megapixel image on
   an M2 Pro, four times faster than before.
-- **AI marking**: every image says, in its file and in an invisible watermark, that it was made with AI
+- **AI marking**: enabled by default; every image says, in its file and in an invisible watermark, that it was made with AI
   ([docs/ai-marking.md](docs/ai-marking.md)).
 
 ---
@@ -871,12 +871,12 @@ place to start. Please run the tests above before opening a pull request.
 Kokon edits real photos. Don't use it to deceive, harass or impersonate people, or to make
 images of someone without their consent. You are responsible for what you create and share.
 
-Every image Kokon makes or changes with AI is marked as such, as the EU AI Act asks: in the file's
+By default, every image Kokon makes or changes with AI is marked as such, as the EU AI Act asks: in the file's
 metadata (IPTC Digital Source Type) and with an invisible watermark ([TrustMark](https://github.com/adobe/trustmark),
 the text `Kokon-AI`) that survives JPEG, resizing and screenshots. Please don't remove these
 marks. If you publish a realistic image of real people, places or events, say that it was made
 or changed with AI. Settings → General → **Check an image** reads the marks of any image;
-[docs/ai-marking.md](docs/ai-marking.md) has the details.
+[docs/ai-marking.md](docs/ai-marking.md) has the details. New watermark embedding and AI metadata can be disabled at `Settings` → `General` → `AI marking` by switching off `Add AI markings` and selecting `Save`. Existing pixel watermarks are not removed.
 
 ## License
 

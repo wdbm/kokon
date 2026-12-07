@@ -1,6 +1,6 @@
 # AI marking
 
-Every image Kokon makes or changes with its model is marked as AI-generated in two ways, as
+By default, every image Kokon makes or changes with its model is marked as AI-generated in two ways, as
 Article 50(2) of the EU AI Act asks of generative AI systems: a line in the file's metadata, and an
 invisible watermark in the pixels. This page says what the marks contain, how anyone can read them,
 and how well the watermark survives common changes. It follows the European Commission's
@@ -10,7 +10,13 @@ and how well the watermark survives common changes. It follows the European Comm
 **Please don't remove or alter these marks** when you share Kokon images, except for legitimate
 reasons such as security research. They tell people the image was made with AI.
 
+## Settings
+
+At `Settings` → `General` → `AI marking`, switch off `Add AI markings` and select `Save` to disable new invisible watermark embedding and AI provenance metadata writing. The setting applies to new results, `Save as` and PSD exports. Existing files and watermarks already embedded in source pixels are not cleared. Generation parameters and colour/HDR metadata are retained. `Check an image` remains available.
+
 ## What is marked
+
+The following applies when `Add AI markings` is enabled.
 
 | Result | Metadata (IPTC Digital Source Type) | Watermark |
 |---|---|---|

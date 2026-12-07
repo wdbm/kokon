@@ -1319,6 +1319,7 @@ struct ExportBody {
 /// confirmed any overwrite). Format follows the extension.
 async fn gallery_export(State(s): St, AxPath(id): AxPath<String>, Json(b): Json<ExportBody>) -> ApiResult<Json<Value>> {
     let rec = s.engine.gen_store(&id).get_generation(&id)?;
+    let ai_marking_enabled = s.engine.config().ai_marking_enabled;
     let saved = tokio::task::spawn_blocking(move || -> Result<PathBuf, AppError> {
         let mut target = paths::normalize(&b.path, None)?;
         let ext = target.extension().map(|e| e.to_string_lossy().to_ascii_lowercase());
@@ -1343,7 +1344,7 @@ async fn gallery_export(State(s): St, AxPath(id): AxPath<String>, Json(b): Json<
             target = paths::unique_path(target, &[]);
         }
         let img = imaging::load_image(Path::new(&source))?;
-        let bytes = qls_core::engine::encode_output(&img.pixels, fmt, &rec, img.icc_profile.as_deref())?;
+        let bytes = qls_core::engine::encode_output(&img.pixels, fmt, &rec, img.icc_profile.as_deref(), ai_marking_enabled)?;
         qls_core::engine::write_atomic(&target, &bytes)?;
         Ok(target)
     })

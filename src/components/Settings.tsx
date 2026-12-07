@@ -439,7 +439,7 @@ export function Settings() {
             <>
               <RepoCard />
               <SupportCard />
-              <AiMarkingCard />
+              <AiMarkingCard enabled={cfg.aiMarkingEnabled !== false} onChange={(v) => set({ aiMarkingEnabled: v })} />
               <PathField label={t("settings.saveImagesTo")} value={cfg.outputDir} folder open onChange={(v) => set({ outputDir: v })} />
               <div className="field-row">
                 <span>{t("settings.projectFolders")}</span>

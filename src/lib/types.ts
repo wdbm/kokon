@@ -339,6 +339,8 @@ export interface AppConfig {
   outputDir: string;
   /** Results go to a folder named after their project instead of one folder per day. */
   projectFolders?: boolean;
+  /** Add invisible watermarks and AI provenance metadata; enabled by default. */
+  aiMarkingEnabled?: boolean;
   keepServerRunning: boolean;
   idleUnloadMinutes: number;
   setupComplete: boolean;

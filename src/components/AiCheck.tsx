@@ -1,5 +1,5 @@
 // "Check an image": what an image's AI markings say (the service's /provenance/check). Kokon marks
-// everything it makes or changes with the model twice, in the file's metadata and with an
+// model results twice when AI marking is enabled, in the file's metadata and with an
 // invisible watermark (EU AI Act Art. 50(2), docs/ai-marking.md); this is the free check anyone
 // can run on any image. The image is read on the computer running Kokon and not kept.
 
@@ -9,6 +9,7 @@ import { api, type AiCheckReport } from "../lib/api";
 import { t } from "../lib/i18n";
 import { native } from "../lib/native";
 import { setState, toastError, toastInfo } from "../lib/store";
+import { Switch } from "./ui";
 
 /** The IPTC Digital Source Type in plain words (undefined for a type it doesn't know). */
 function sourceWords(type: string): string | undefined {
@@ -138,13 +139,17 @@ export function AiCheck() {
 }
 
 /** Settings → General: what Kokon marks, and the check. */
-export function AiMarkingCard() {
+export function AiMarkingCard({ enabled, onChange }: { enabled: boolean; onChange: (enabled: boolean) => void }) {
   return (
     <div className="repo-card ai-marking-card">
       <ScanSearch size={22} className="support-mark" aria-hidden />
       <div className="body">
         <strong>{t("aiCheck.markingTitle")}</strong>
         <span className="muted">{t("aiCheck.markingText")}</span>
+        <div className="field-row">
+            <span>{t("aiCheck.markingEnabled")}</span>
+            <Switch on={enabled} onChange={onChange} label={t("aiCheck.markingEnabled")} />
+        </div>
       </div>
       <button className="btn" onClick={() => setState({ overlay: "ai-check" })}>
         {t("aiCheck.title")}

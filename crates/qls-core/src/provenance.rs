@@ -149,9 +149,9 @@ fn escape(s: &str) -> String {
         .replace('>', "&gt;")
 }
 
-/// A JPEG with the XMP as an APP1 segment after SOI (and after a JFIF APP0, which comes first).
+/// Add XMP as a JPEG APP1 segment after SOI (and JFIF APP0). Empty XMP leaves the bytes unchanged.
 pub fn jpeg_with_xmp(jpeg: &[u8], xmp: &str) -> Vec<u8> {
-    if jpeg.len() < 4 || jpeg[..2] != [0xFF, 0xD8] {
+    if xmp.is_empty() || jpeg.len() < 4 || jpeg[..2] != [0xFF, 0xD8] {
         return jpeg.to_vec();
     }
     let mut at = 2;
@@ -169,9 +169,9 @@ pub fn jpeg_with_xmp(jpeg: &[u8], xmp: &str) -> Vec<u8> {
 }
 
 /// A WebP with the XMP in an "XMP " chunk: a simple file (one VP8/VP8L chunk) becomes an extended
-/// one (VP8X first, with the XMP flag, and the alpha flag when `alpha`).
+/// one (VP8X first, with the XMP flag, and the alpha flag when `alpha`). Empty XMP leaves the bytes unchanged.
 pub fn webp_with_xmp(webp: &[u8], xmp: &str, width: u32, height: u32, alpha: bool) -> Vec<u8> {
-    if webp.len() < 20 || &webp[..4] != b"RIFF" || &webp[8..12] != b"WEBP" {
+    if xmp.is_empty() || webp.len() < 20 || &webp[..4] != b"RIFF" || &webp[8..12] != b"WEBP" {
         return webp.to_vec();
     }
     let body = &webp[12..];

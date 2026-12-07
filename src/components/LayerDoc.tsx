@@ -1919,7 +1919,8 @@ export function LayerDoc({ projectId, doc, onChange, onNewSplit }: { projectId: 
       fx.fillStyle = "#fff";
       fx.fillRect(0, 0, W, H);
       fx.drawImage(await render(W, H), 0, 0);
-      const xmp = aiMarkingXmp(getState().status?.service.version ?? "");
+      const marking_enabled = (await api.config()).aiMarkingEnabled !== false;
+      const xmp = marking_enabled ? aiMarkingXmp(getState().status?.service.version ?? "") : undefined;
       setWorking(t("layerDoc.psdChoose"));
       const path = await native.savePsd(writePsd(W, H, layers, fx.getImageData(0, 0, W, H).data, xmp));
       if (path) toastInfo(t("layerDoc.psdSaved", { file: path.split(/[\\/]/).pop() ?? "" }));
